@@ -24,13 +24,13 @@ const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
   message,
 }) => {
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs">
+    <Dialog open={open} onClose={onClose} fullWidth maxWidth='xs'>
       <DialogTitle>{title}</DialogTitle>
       <DialogContent>
         <Typography>{message}</Typography>
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose} color="secondary">
+        <Button onClick={onClose} color='secondary'>
           Cancel
         </Button>
         <Button
@@ -38,7 +38,7 @@ const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
             onConfirm();
             onClose();
           }}
-          color="primary"
+          color='primary'
         >
           Delete
         </Button>

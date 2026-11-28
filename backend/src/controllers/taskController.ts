@@ -3,7 +3,7 @@ import { Task } from '../models/task';
 import AppError from '../utils/errorHandler';
 import { v4 as uuidv4 } from 'uuid';
 
-let tasks: Task[] = [];
+const tasks: Task[] = [];
 
 export const getTasks = (req: Request, res: Response, next: NextFunction) => {
   try {

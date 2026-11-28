@@ -67,13 +67,13 @@ const TaskForm: React.FC = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="p-4 space-y-4 border rounded shadow-lg transition-all duration-200 ease-in-out hover:shadow-2xl"
+      className='p-4 space-y-4 border rounded shadow-lg transition-all duration-200 ease-in-out hover:shadow-2xl'
     >
-      <Typography variant="h5" className="text-blue-600 font-bold">
+      <Typography variant='h5' className='text-blue-600 font-bold'>
         Add New Task
       </Typography>
       <TextField
-        label="Title"
+        label='Title'
         {...register('title')}
         error={!!errors.title}
         helperText={errors.title ? errors.title.message?.toString() : ''}
@@ -82,16 +82,16 @@ const TaskForm: React.FC = () => {
       />
       <FormControl fullWidth>
         <InputLabel>Status</InputLabel>
-        <Select {...register('status')} defaultValue="pending">
-          <MenuItem value="pending">Pending</MenuItem>
-          <MenuItem value="completed">Completed</MenuItem>
+        <Select {...register('status')} defaultValue='pending'>
+          <MenuItem value='pending'>Pending</MenuItem>
+          <MenuItem value='completed'>Completed</MenuItem>
         </Select>
       </FormControl>
       <Button
-        type="submit"
-        variant="contained"
-        color="primary"
-        className="w-full transition-transform duration-200 hover:scale-105"
+        type='submit'
+        variant='contained'
+        color='primary'
+        className='w-full transition-transform duration-200 hover:scale-105'
         disabled={loading}
       >
         {loading ? 'Adding Task...' : 'Add Task'}
