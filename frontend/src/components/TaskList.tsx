@@ -91,22 +91,22 @@ const TaskList: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="space-y-4">
+      <div className='space-y-4'>
         {[1, 2, 3].map((i) => (
           <Skeleton
             key={i}
-            variant="rectangular"
+            variant='rectangular'
             height={80}
-            className="rounded-md"
+            className='rounded-md'
           />
         ))}
       </div>
     );
   }
-  if (error) return <Typography color="error">Error loading tasks</Typography>;
+  if (error) return <Typography color='error'>Error loading tasks</Typography>;
 
   return (
-    <div className="space-y-4">
+    <div className='space-y-4'>
       <SnackbarAlert
         open={snackbar.open}
         message={snackbar.message}
@@ -125,16 +125,16 @@ const TaskList: React.FC = () => {
         open={confirmationDialog.open}
         onClose={() => setConfirmationDialog({ open: false, taskId: null })}
         onConfirm={handleConfirmDelete}
-        title="Delete Task"
-        message="Are you sure you want to delete this task? This action cannot be undone."
+        title='Delete Task'
+        message='Are you sure you want to delete this task? This action cannot be undone.'
       />
       {tasks && tasks.length > 0 ? (
         tasks?.map((task) => (
           <Card
             key={task.id}
-            className="p-4 flex justify-between items-center shadow-lg transition-transform duration-200 ease-in-out hover:scale-105"
+            className='p-4 flex justify-between items-center shadow-lg transition-transform duration-200 ease-in-out hover:scale-105'
           >
-            <CardContent className="flex items-center space-x-4">
+            <CardContent className='flex items-center space-x-4'>
               <FiCheckCircle
                 className={`text-2xl ${
                   task.status === 'completed'
@@ -142,26 +142,26 @@ const TaskList: React.FC = () => {
                     : 'text-gray-400'
                 }`}
               />
-              <Typography variant="h6" className="font-semibold">
+              <Typography variant='h6' className='font-semibold'>
                 {task.title}
               </Typography>
               <Typography
-                variant="body2"
-                color="textSecondary"
-                className="italic"
+                variant='body2'
+                color='textSecondary'
+                className='italic'
               >
                 ({task.status})
               </Typography>
             </CardContent>
-            <div className="flex space-x-2">
+            <div className='flex space-x-2'>
               <IconButton
-                color="primary"
+                color='primary'
                 onClick={() => setUpdateTaskDialog({ open: true, task })}
               >
                 <AiOutlineEdit />
               </IconButton>
               <IconButton
-                color="secondary"
+                color='secondary'
                 onClick={() => handleOpenConfirmationDialog(task.id)}
               >
                 <AiOutlineDelete />
@@ -171,9 +171,9 @@ const TaskList: React.FC = () => {
         ))
       ) : (
         // Empty State Message
-        <div className="flex flex-col items-center justify-center h-full mt-20 space-y-4 animate-bounce">
-          <AiOutlineFileText className="text-6xl text-gray-400" />
-          <Typography variant="h6" className="text-gray-500">
+        <div className='flex flex-col items-center justify-center h-full mt-20 space-y-4 animate-bounce'>
+          <AiOutlineFileText className='text-6xl text-gray-400' />
+          <Typography variant='h6' className='text-gray-500'>
             No tasks available. Add a new task to get started!
           </Typography>
         </div>

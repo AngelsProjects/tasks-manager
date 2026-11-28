@@ -54,12 +54,12 @@ const UpdateTaskDialog: React.FC<UpdateTaskDialogProps> = ({
   };
 
   return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
+    <Dialog open={open} onClose={onClose} fullWidth maxWidth='sm'>
       <DialogTitle>Update Task</DialogTitle>
       <DialogContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className='space-y-4'>
           <TextField
-            label="Title"
+            label='Title'
             {...register('title')}
             error={!!errors.title}
             helperText={errors.title ? errors.title.message : ''}
@@ -68,17 +68,17 @@ const UpdateTaskDialog: React.FC<UpdateTaskDialogProps> = ({
           <FormControl fullWidth>
             <InputLabel>Status</InputLabel>
             <Select {...register('status')} defaultValue={task.status}>
-              <MenuItem value="pending">Pending</MenuItem>
-              <MenuItem value="completed">Completed</MenuItem>
+              <MenuItem value='pending'>Pending</MenuItem>
+              <MenuItem value='completed'>Completed</MenuItem>
             </Select>
           </FormControl>
         </form>
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose} color="secondary">
+        <Button onClick={onClose} color='secondary'>
           Cancel
         </Button>
-        <Button onClick={handleSubmit(onSubmit)} color="primary">
+        <Button onClick={handleSubmit(onSubmit)} color='primary'>
           Save
         </Button>
       </DialogActions>
