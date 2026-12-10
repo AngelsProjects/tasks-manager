@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Tasks management app",
-  "packageManager": "pnpm@11.7.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "start:frontend": "pnpm --filter frontend start",
     "start:backend": "pnpm --filter backend start",
